@@ -3,12 +3,46 @@ import path from "path";
 import fs from "fs";
 
 // Embedded SQLite: the whole database lives in a single file on disk,
-// no separate DB server/process to run. Fine for a single-user app;
-// swap the file path for a persistent volume path in production.
+// no separate DB server/process to run.
+//
+// IMPORTANT — where that file can live depends on the host:
+//  - Local dev / a VPS / Docker with a mounted volume: process.cwd()/data
+//    works fine and persists normally.
+//  - Vercel (and most serverless hosts): the deployment bundle is
+//    read-only. Only /tmp is writable, and it's wiped between cold
+//    starts / deployments — so data won't survive. This is a platform
+//    limitation, not something this code can work around.
+//
+// Set DATABASE_PATH to point at a real persistent volume (Railway,
+// Fly.io, Render, a VPS, etc). Without it, this falls back to
+// process.cwd()/data, and further falls back to /tmp only so the app
+// doesn't crash — that path is NOT persistent.
 
-const DATA_DIR = path.join(process.cwd(), "data");
-if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
-const DB_PATH = path.join(DATA_DIR, "habits.db");
+function resolveDbPath(): string {
+  if (process.env.DATABASE_PATH) return process.env.DATABASE_PATH;
+
+  const preferredDir = path.join(process.cwd(), "data");
+  try {
+    if (!fs.existsSync(preferredDir)) fs.mkdirSync(preferredDir, { recursive: true });
+    fs.accessSync(preferredDir, fs.constants.W_OK);
+    return path.join(preferredDir, "habits.db");
+  } catch {
+    // Read-only filesystem (e.g. Vercel's serverless bundle at /var/task).
+    console.warn(
+      "[habito] '" +
+        preferredDir +
+        "' is not writable — falling back to /tmp. " +
+        "Data will NOT persist between deployments/cold starts on this host. " +
+        "Set DATABASE_PATH to a persistent volume, or deploy somewhere with " +
+        "writable disk (Railway, Fly.io, Render, a VPS)."
+    );
+    const tmpDir = path.join("/tmp", "habito-data");
+    if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true });
+    return path.join(tmpDir, "habits.db");
+  }
+}
+
+const DB_PATH = resolveDbPath();
 
 declare global {
   // eslint-disable-next-line no-var
