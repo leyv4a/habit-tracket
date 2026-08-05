@@ -53,6 +53,14 @@ function migrate(db: Database.Database) {
     CREATE INDEX IF NOT EXISTS idx_checks_habit_date ON habit_checks(habit_id, date);
     CREATE INDEX IF NOT EXISTS idx_habits_active ON habits(active);
   `);
+
+  // Additive migration: `reminders` stores up to 3 "HH:MM" times as a
+  // JSON array. Added after the initial schema, so it's applied only
+  // if an older database doesn't have it yet.
+  const columns = db.prepare(`PRAGMA table_info(habits)`).all() as { name: string }[];
+  if (!columns.some((c) => c.name === "reminders")) {
+    db.exec(`ALTER TABLE habits ADD COLUMN reminders TEXT NOT NULL DEFAULT '[]'`);
+  }
 }
 
 // Reuse the same connection across hot reloads in dev instead of

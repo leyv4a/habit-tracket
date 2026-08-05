@@ -5,6 +5,8 @@ import { z } from "zod";
 import * as db from "@/lib/habits";
 import { CheckStatus } from "@/lib/types";
 
+const timeSchema = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Formato de hora inválido");
+
 const habitSchema = z.object({
   name: z.string().min(1, "El nombre es obligatorio").max(80),
   description: z.string().max(300).optional(),
@@ -13,6 +15,7 @@ const habitSchema = z.object({
   icon: z.string(),
   priority: z.enum(["alta", "media", "baja"]),
   weeklyGoal: z.coerce.number().min(1).max(7),
+  reminders: z.array(timeSchema).max(3, "Máximo 3 recordatorios por hábito").optional(),
 });
 
 function revalidateAll() {
@@ -30,6 +33,7 @@ export async function createHabitAction(formData: FormData) {
     icon: formData.get("icon"),
     priority: formData.get("priority"),
     weeklyGoal: formData.get("weeklyGoal"),
+    reminders: formData.getAll("reminders"),
   });
   db.createHabit(parsed as any);
   revalidateAll();
@@ -44,6 +48,7 @@ export async function updateHabitAction(id: string, formData: FormData) {
     icon: formData.get("icon"),
     priority: formData.get("priority"),
     weeklyGoal: formData.get("weeklyGoal"),
+    reminders: formData.getAll("reminders"),
   });
   db.updateHabit(id, parsed as any);
   revalidateAll();

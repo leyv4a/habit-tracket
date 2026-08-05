@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { X } from "lucide-react";
+import { X, Clock, Plus } from "lucide-react";
 import clsx from "clsx";
 import { CATEGORIES, SWATCHES } from "@/lib/categories";
 import { ICON_KEYS, ICON_MAP } from "@/lib/icons";
@@ -18,8 +18,21 @@ export function HabitModal({
   const isEdit = !!habit;
   const [color, setColor] = useState(habit?.color ?? SWATCHES[0]);
   const [icon, setIcon] = useState<IconKey>(habit?.icon ?? ICON_KEYS[0]);
+  const [reminders, setReminders] = useState<string[]>(habit?.reminders ?? []);
+  const [newReminder, setNewReminder] = useState("");
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+
+  function addReminder() {
+    if (!newReminder || reminders.length >= 3) return;
+    if (reminders.includes(newReminder)) return;
+    setReminders([...reminders, newReminder].sort());
+    setNewReminder("");
+  }
+
+  function removeReminder(time: string) {
+    setReminders(reminders.filter((r) => r !== time));
+  }
 
   function handleSubmit(formData: FormData) {
     formData.set("color", color);
@@ -42,7 +55,7 @@ export function HabitModal({
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div className="bg-surface border border-border rounded-lg w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl">
-        <div className="flex items-center justify-between px-4.5 py-4 border-b border-borderSoft">
+        <div className="flex items-center justify-between px-[18px] py-4 border-b border-borderSoft">
           <h3 className="text-[15.5px] font-bold">
             {isEdit ? "Editar hábito" : "Nuevo hábito"}
           </h3>
@@ -54,7 +67,7 @@ export function HabitModal({
           </button>
         </div>
 
-        <form action={handleSubmit} className="px-4.5 py-4 flex flex-col gap-3.5">
+        <form action={handleSubmit} className="px-[18px] py-4 flex flex-col gap-3.5">
           <Field label="Nombre">
             <input
               name="name"
@@ -113,7 +126,7 @@ export function HabitModal({
                   onClick={() => setColor(c)}
                   style={{ background: c }}
                   className={clsx(
-                    "w-5.5 h-5.5 rounded-full border-2",
+                    "w-[22px] h-[22px] rounded-full border-2",
                     color === c ? "border-ink" : "border-transparent"
                   )}
                 />
@@ -131,7 +144,7 @@ export function HabitModal({
                     key={key}
                     onClick={() => setIcon(key)}
                     className={clsx(
-                      "w-7.5 h-7.5 rounded-md flex items-center justify-center border-[1.5px] bg-surface2",
+                      "w-[30px] h-[30px] rounded-md flex items-center justify-center border-[1.5px] bg-surface2",
                       icon === key ? "border-ink" : "border-transparent"
                     )}
                   >
@@ -153,9 +166,58 @@ export function HabitModal({
             />
           </Field>
 
+          <Field label={`Recordatorios (opcional, máx. 3)`}>
+            {reminders.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 mb-1">
+                {reminders.map((r) => (
+                  <span
+                    key={r}
+                    className="flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-full bg-surface2 border border-borderSoft text-[12px] font-mono"
+                  >
+                    <Clock size={11} className="text-accentText" />
+                    {r}
+                    <button
+                      type="button"
+                      onClick={() => removeReminder(r)}
+                      className="p-0.5 rounded-full hover:bg-surface3 text-muted hover:text-text"
+                    >
+                      <X size={11} />
+                    </button>
+                    <input type="hidden" name="reminders" value={r} />
+                  </span>
+                ))}
+              </div>
+            )}
+            {reminders.length < 3 ? (
+              <div className="flex gap-2">
+                <input
+                  type="time"
+                  value={newReminder}
+                  onChange={(e) => setNewReminder(e.target.value)}
+                  className="input flex-1"
+                />
+                <button
+                  type="button"
+                  onClick={addReminder}
+                  disabled={!newReminder}
+                  className="px-3 rounded-md border border-border text-muted hover:bg-surface2 hover:text-text disabled:opacity-40 flex items-center justify-center"
+                >
+                  <Plus size={15} />
+                </button>
+              </div>
+            ) : (
+              <p className="text-[11px] text-muted">
+                Ya tienes 3 recordatorios, el máximo por hábito.
+              </p>
+            )}
+            <p className="text-[11px] text-faint">
+              Ej. tomar pastillas: agrega 3:00 pm, 4:00 pm y 5:00 pm.
+            </p>
+          </Field>
+
           {error && <p className="text-[12px] text-danger">{error}</p>}
 
-          <div className="flex justify-end gap-2 pt-2 -mx-4.5 -mb-4 px-4.5 py-3.5 border-t border-borderSoft">
+          <div className="flex justify-end gap-2 pt-2 -mx-[18px] -mb-4 px-[18px] py-3.5 border-t border-borderSoft">
             <button
               type="button"
               onClick={onClose}

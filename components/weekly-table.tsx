@@ -20,8 +20,8 @@ export function WeeklyTable({
 
   return (
     <>
-      <div className="bg-surface border border-borderSoft rounded-lg overflow-hidden shadow-sm">
-        <table className="w-full border-collapse">
+      <div className="bg-surface border-y sm:border border-borderSoft sm:rounded-lg overflow-x-auto shadow-sm -mx-4 sm:mx-0">
+        <table className="w-full border-collapse min-w-[640px]">
           <thead>
             <tr className="bg-surface2 border-b border-borderSoft">
               <th className="text-left pl-4 py-2.5 text-[10px] uppercase tracking-wide text-faint font-semibold">
@@ -101,7 +101,7 @@ export function WeeklyTable({
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-[11.5px] text-muted">
+      <p className="mt-3 px-1 text-[11.5px] text-muted">
         Clic en una celda para alternar: vacío → completado → parcial.
       </p>
     </>

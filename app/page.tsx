@@ -48,7 +48,7 @@ export default function DashboardPage() {
         subtitle="Resumen de tu progreso"
         action={<NewHabitButton />}
       />
-      <div className="px-7 py-6">
+      <div className="px-4 sm:px-7 py-5 sm:py-6">
         <div className="grid grid-cols-[repeat(auto-fill,minmax(190px,1fr))] gap-3">
           <StatCard label="Total de hábitos" value={stats.total} foot="Activos actualmente" />
           <StatCard
@@ -74,13 +74,13 @@ export default function DashboardPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-3 my-6">
-          <div className="bg-surface border border-borderSoft rounded-lg p-4.5 shadow-sm">
+          <div className="bg-surface border border-borderSoft rounded-lg p-[18px] shadow-sm">
             <h4 className="text-[12.5px] font-semibold mb-3.5">
               Cumplimiento diario — semana en curso
             </h4>
             <WeeklyLineChart data={lineData} />
           </div>
-          <div className="bg-surface border border-borderSoft rounded-lg p-4.5 shadow-sm">
+          <div className="bg-surface border border-borderSoft rounded-lg p-[18px] shadow-sm">
             <h4 className="text-[12.5px] font-semibold mb-3.5">
               Días completados por hábito
             </h4>

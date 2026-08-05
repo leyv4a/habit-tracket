@@ -19,9 +19,15 @@ function rowToHabit(row: any): Habit {
     startDate: row.start_date,
     endDate: row.end_date,
     active: !!row.active,
+    reminders: row.reminders ? JSON.parse(row.reminders) : [],
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
+}
+
+/** Clamps to the product rule: at most 3 reminder times per habit. */
+function normalizeReminders(reminders?: string[]): string[] {
+  return (reminders ?? []).filter(Boolean).slice(0, 3);
 }
 
 export function getAllHabits(): Habit[] {
@@ -62,8 +68,8 @@ export function createHabit(input: HabitInput): Habit {
   const id = uuid();
   const ts = nowIso();
   db.prepare(
-    `INSERT INTO habits (id, name, description, category, color, icon, priority, weekly_goal, start_date, end_date, active, created_at, updated_at)
-     VALUES (@id, @name, @description, @category, @color, @icon, @priority, @weeklyGoal, @startDate, @endDate, 1, @createdAt, @updatedAt)`
+    `INSERT INTO habits (id, name, description, category, color, icon, priority, weekly_goal, start_date, end_date, active, reminders, created_at, updated_at)
+     VALUES (@id, @name, @description, @category, @color, @icon, @priority, @weeklyGoal, @startDate, @endDate, 1, @reminders, @createdAt, @updatedAt)`
   ).run({
     id,
     name: input.name,
@@ -75,6 +81,7 @@ export function createHabit(input: HabitInput): Habit {
     weeklyGoal: input.weeklyGoal,
     startDate: input.startDate ?? ts.slice(0, 10),
     endDate: input.endDate ?? null,
+    reminders: JSON.stringify(normalizeReminders(input.reminders)),
     createdAt: ts,
     updatedAt: ts,
   });
@@ -84,7 +91,7 @@ export function createHabit(input: HabitInput): Habit {
 export function updateHabit(id: string, input: HabitInput): Habit {
   db.prepare(
     `UPDATE habits SET name=@name, description=@description, category=@category, color=@color,
-       icon=@icon, priority=@priority, weekly_goal=@weeklyGoal, end_date=@endDate, updated_at=@updatedAt
+       icon=@icon, priority=@priority, weekly_goal=@weeklyGoal, end_date=@endDate, reminders=@reminders, updated_at=@updatedAt
      WHERE id=@id`
   ).run({
     id,
@@ -96,6 +103,7 @@ export function updateHabit(id: string, input: HabitInput): Habit {
     priority: input.priority,
     weeklyGoal: input.weeklyGoal,
     endDate: input.endDate ?? null,
+    reminders: JSON.stringify(normalizeReminders(input.reminders)),
     updatedAt: nowIso(),
   });
   return rowToHabit(db.prepare(`SELECT * FROM habits WHERE id = ?`).get(id));
@@ -125,6 +133,7 @@ export function duplicateHabit(id: string): Habit {
     icon: original.icon,
     priority: original.priority,
     weeklyGoal: original.weeklyGoal,
+    reminders: original.reminders,
   });
 }
 

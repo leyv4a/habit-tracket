@@ -28,7 +28,7 @@ export default function HabitsPage() {
         subtitle="Gestiona tus hábitos activos"
         action={<NewHabitButton />}
       />
-      <div className="px-7 py-6">
+      <div className="px-4 sm:px-7 py-5 sm:py-6">
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-[14.5px] font-bold">Activos ({active.length})</h3>
         </div>

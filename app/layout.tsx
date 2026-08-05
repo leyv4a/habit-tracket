@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Sidebar } from "@/components/sidebar";
+import { MobileNavProvider } from "@/components/mobile-nav-context";
 import { getHabitsWithChecks } from "@/lib/habits";
 import { currentStreak, weekKeys } from "@/lib/stats";
 
@@ -21,10 +22,12 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body className="font-sans antialiased">
-        <div className="flex min-h-screen">
-          <Sidebar streak={streak} />
-          <main className="flex-1 min-w-0">{children}</main>
-        </div>
+        <MobileNavProvider>
+          <div className="flex min-h-screen">
+            <Sidebar streak={streak} />
+            <main className="flex-1 min-w-0 w-full">{children}</main>
+          </div>
+        </MobileNavProvider>
       </body>
     </html>
   );

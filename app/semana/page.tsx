@@ -15,7 +15,7 @@ export default function WeekPage() {
         subtitle="Marca tu cumplimiento día a día"
         action={<NewHabitButton />}
       />
-      <div className="px-7 py-6">
+      <div className="px-4 sm:px-7 py-5 sm:py-6">
         {habits.length ? (
           <WeeklyTable habits={habits} keys={keys} />
         ) : (
