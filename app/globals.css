@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 255 255 255;
+  --surface: 255 255 255;
+  --surface-2: 247 247 246;
+  --surface-3: 239 239 237;
+  --border: 228 228 225;
+  --border-soft: 239 239 237;
+  --ink: 10 10 10;
+  --text: 17 17 17;
+  --text-muted: 107 107 104;
+  --text-faint: 163 163 159;
+  --accent: 61 90 128;
+  --accent-text: 44 67 99;
+  --success: 62 122 92;
+  --warning: 169 122 33;
+  --danger: 176 69 62;
+}
+
+.dark {
+  --bg: 10 10 10;
+  --surface: 17 17 17;
+  --surface-2: 23 23 23;
+  --surface-3: 31 31 31;
+  --border: 38 38 38;
+  --border-soft: 28 28 28;
+  --ink: 250 250 250;
+  --text: 242 242 240;
+  --text-muted: 143 143 139;
+  --text-faint: 92 92 88;
+  --accent: 124 156 196;
+  --accent-text: 157 184 217;
+  --success: 111 174 139;
+  --warning: 208 162 76;
+  --danger: 208 113 106;
+}
+
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--text));
+}
+
+@layer components {
+  .input {
+    @apply bg-surface2 border border-border rounded-md px-2.5 py-2 text-[13px] text-text outline-none;
+  }
+  .input:focus {
+    @apply ring-2 ring-ink;
+  }
+}
