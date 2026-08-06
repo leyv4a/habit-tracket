@@ -10,13 +10,13 @@ export const metadata: Metadata = {
   description: "Seguimiento de hábitos",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const keys = weekKeys();
-  const habits = getHabitsWithChecks(keys);
+  const habits = await getHabitsWithChecks(keys);
   const streak = currentStreak(habits, keys);
 
   return (

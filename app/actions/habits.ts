@@ -35,7 +35,7 @@ export async function createHabitAction(formData: FormData) {
     weeklyGoal: formData.get("weeklyGoal"),
     reminders: formData.getAll("reminders"),
   });
-  db.createHabit(parsed as any);
+  await db.createHabit(parsed as any);
   revalidateAll();
 }
 
@@ -50,22 +50,22 @@ export async function updateHabitAction(id: string, formData: FormData) {
     weeklyGoal: formData.get("weeklyGoal"),
     reminders: formData.getAll("reminders"),
   });
-  db.updateHabit(id, parsed as any);
+  await db.updateHabit(id, parsed as any);
   revalidateAll();
 }
 
 export async function deleteHabitAction(id: string) {
-  db.deleteHabit(id);
+  await db.deleteHabit(id);
   revalidateAll();
 }
 
 export async function duplicateHabitAction(id: string) {
-  db.duplicateHabit(id);
+  await db.duplicateHabit(id);
   revalidateAll();
 }
 
 export async function toggleArchiveAction(id: string, active: boolean) {
-  db.setHabitActive(id, active);
+  await db.setHabitActive(id, active);
   revalidateAll();
 }
 
@@ -74,11 +74,11 @@ export async function setCheckAction(
   date: string,
   status: CheckStatus | null
 ) {
-  db.setCheck(habitId, date, status);
+  await db.setCheck(habitId, date, status);
   revalidateAll();
 }
 
 export async function cycleCheckAction(habitId: string, date: string) {
-  db.cycleCheck(habitId, date);
+  await db.cycleCheck(habitId, date);
   revalidateAll();
 }

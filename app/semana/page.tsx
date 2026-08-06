@@ -4,9 +4,9 @@ import { WeeklyTable } from "@/components/weekly-table";
 import { getHabitsWithChecks } from "@/lib/habits";
 import { weekKeys } from "@/lib/stats";
 
-export default function WeekPage() {
+export default async function WeekPage() {
   const keys = weekKeys();
-  const habits = getHabitsWithChecks(keys);
+  const habits = await getHabitsWithChecks(keys);
 
   return (
     <>

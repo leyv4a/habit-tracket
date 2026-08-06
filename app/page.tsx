@@ -7,9 +7,9 @@ import { HabitBarChart } from "@/components/charts/habit-bar-chart";
 import { getHabitsWithChecks } from "@/lib/habits";
 import { DAY_LABELS, dashboardStats, todayKey, todayIndex, weekKeys } from "@/lib/stats";
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
   const keys = weekKeys();
-  const habits = getHabitsWithChecks(keys);
+  const habits = await getHabitsWithChecks(keys);
   const stats = dashboardStats(habits);
   const today = todayKey();
   const idx = todayIndex();

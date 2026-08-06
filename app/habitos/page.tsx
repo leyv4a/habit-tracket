@@ -4,11 +4,11 @@ import { NewHabitButton } from "@/components/new-habit-button";
 import { getHabitsWithChecks } from "@/lib/habits";
 import { todayKey, todayIndex, weekKeys } from "@/lib/stats";
 
-export default function HabitsPage() {
+export default async function HabitsPage() {
   const keys = weekKeys();
   const today = todayKey();
   const idx = todayIndex();
-  const all = getHabitsWithChecks(keys, false);
+  const all = await getHabitsWithChecks(keys, false);
   const active = all.filter((h) => h.active);
   const archived = all.filter((h) => !h.active);
 
