@@ -59,6 +59,84 @@ async function runMigration() {
       )`,
       `CREATE INDEX IF NOT EXISTS idx_checks_habit_date ON habit_checks(habit_id, date)`,
       `CREATE INDEX IF NOT EXISTS idx_habits_active ON habits(active)`,
+
+      // --- Finance module ---
+      `CREATE TABLE IF NOT EXISTS fin_accounts (
+        id          TEXT PRIMARY KEY,
+        name        TEXT NOT NULL,
+        type        TEXT NOT NULL,
+        balance     REAL NOT NULL DEFAULT 0,
+        currency    TEXT NOT NULL DEFAULT 'MXN',
+        color       TEXT NOT NULL,
+        icon        TEXT NOT NULL,
+        created_at  TEXT NOT NULL,
+        updated_at  TEXT NOT NULL
+      )`,
+      `CREATE TABLE IF NOT EXISTS fin_categories (
+        id          TEXT PRIMARY KEY,
+        name        TEXT NOT NULL,
+        kind        TEXT NOT NULL CHECK (kind IN ('income','expense')),
+        icon        TEXT NOT NULL,
+        color       TEXT NOT NULL,
+        is_default  INTEGER NOT NULL DEFAULT 0,
+        created_at  TEXT NOT NULL
+      )`,
+      `CREATE TABLE IF NOT EXISTS fin_transactions (
+        id              TEXT PRIMARY KEY,
+        kind            TEXT NOT NULL CHECK (kind IN ('income','expense','transfer')),
+        amount          REAL NOT NULL,
+        description     TEXT NOT NULL DEFAULT '',
+        category_id     TEXT REFERENCES fin_categories(id),
+        date            TEXT NOT NULL,
+        time            TEXT NOT NULL,
+        account_id      TEXT NOT NULL REFERENCES fin_accounts(id),
+        to_account_id   TEXT REFERENCES fin_accounts(id),
+        payment_method  TEXT NOT NULL DEFAULT '',
+        note            TEXT NOT NULL DEFAULT '',
+        created_at      TEXT NOT NULL
+      )`,
+      `CREATE INDEX IF NOT EXISTS idx_tx_date ON fin_transactions(date)`,
+      `CREATE TABLE IF NOT EXISTS fin_work_sessions (
+        id              TEXT PRIMARY KEY,
+        date            TEXT NOT NULL,
+        start_time      TEXT NOT NULL,
+        end_time        TEXT,
+        vehicle         TEXT NOT NULL DEFAULT '',
+        odometer_start  REAL,
+        odometer_end    REAL,
+        income_goal     REAL,
+        cash_income     REAL NOT NULL DEFAULT 0,
+        card_income     REAL NOT NULL DEFAULT 0,
+        transfer_income REAL NOT NULL DEFAULT 0,
+        other_income    REAL NOT NULL DEFAULT 0,
+        status          TEXT NOT NULL DEFAULT 'active',
+        created_at      TEXT NOT NULL,
+        updated_at      TEXT NOT NULL
+      )`,
+      `CREATE TABLE IF NOT EXISTS fin_work_expenses (
+        id              TEXT PRIMARY KEY,
+        session_id      TEXT NOT NULL REFERENCES fin_work_sessions(id) ON DELETE CASCADE,
+        amount          REAL NOT NULL,
+        category        TEXT NOT NULL,
+        time            TEXT NOT NULL,
+        payment_method  TEXT NOT NULL DEFAULT '',
+        description     TEXT NOT NULL DEFAULT '',
+        odometer        REAL,
+        liters          REAL,
+        price_per_liter REAL,
+        gas_station     TEXT,
+        created_at      TEXT NOT NULL
+      )`,
+      `CREATE TABLE IF NOT EXISTS fin_settings (
+        id                       INTEGER PRIMARY KEY CHECK (id = 1),
+        pin_hash                 TEXT NOT NULL,
+        pin_salt                 TEXT NOT NULL,
+        session_timeout_minutes  INTEGER NOT NULL DEFAULT 15
+      )`,
+      `CREATE TABLE IF NOT EXISTS fin_sessions (
+        token       TEXT PRIMARY KEY,
+        expires_at  TEXT NOT NULL
+      )`,
     ],
     "write"
   );
@@ -72,8 +150,12 @@ async function runMigration() {
   }
 }
 
-/** Runs once per warm process; every data-layer call awaits this first. */
+/** Runs once per warm process in production. In development, hot-reloading
+ * this module doesn't reset `globalThis`, so a schema change would never
+ * re-run until a full restart — re-check every call instead (cheap: just
+ * idempotent CREATE TABLE IF NOT EXISTS + a couple of lookups). */
 export function ensureMigrated(): Promise<void> {
+  if (process.env.NODE_ENV !== "production") return runMigration();
   if (!globalThis.__habitoMigrated) globalThis.__habitoMigrated = runMigration();
   return globalThis.__habitoMigrated;
 }

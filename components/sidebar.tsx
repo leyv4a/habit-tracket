@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LayoutDashboard, ListChecks, CalendarDays, Flame, Sun, Moon, X } from "lucide-react";
+import { LayoutDashboard, ListChecks, CalendarDays, Flame, Sun, Moon, X, Lock } from "lucide-react";
 import clsx from "clsx";
 import { useMobileNav } from "./mobile-nav-context";
 
@@ -11,6 +11,7 @@ const NAV = [
   { href: "/", label: "Panel", icon: LayoutDashboard },
   { href: "/habitos", label: "Hábitos", icon: ListChecks },
   { href: "/semana", label: "Semana", icon: CalendarDays },
+  { href: "/finanzas", label: "Finanzas", icon: Lock },
 ];
 
 export function Sidebar({ streak = 0 }: { streak?: number }) {
@@ -76,7 +77,7 @@ export function Sidebar({ streak = 0 }: { streak?: number }) {
 
         <nav className="flex flex-col gap-0.5">
           {NAV.map(({ href, label, icon: Icon }) => {
-            const active = pathname === href;
+            const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (
               <Link
                 key={href}
