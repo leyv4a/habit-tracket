@@ -137,6 +137,58 @@ async function runMigration() {
         token       TEXT PRIMARY KEY,
         expires_at  TEXT NOT NULL
       )`,
+
+      // --- Finance module, part A: budgets/savings/debts/cards/subscriptions ---
+      `CREATE TABLE IF NOT EXISTS fin_budgets (
+        id           TEXT PRIMARY KEY,
+        category_id  TEXT REFERENCES fin_categories(id),
+        amount       REAL NOT NULL,
+        created_at   TEXT NOT NULL,
+        updated_at   TEXT NOT NULL
+      )`,
+      `CREATE TABLE IF NOT EXISTS fin_savings_goals (
+        id             TEXT PRIMARY KEY,
+        name           TEXT NOT NULL,
+        target_amount  REAL NOT NULL,
+        current_amount REAL NOT NULL DEFAULT 0,
+        target_date    TEXT,
+        created_at     TEXT NOT NULL,
+        updated_at     TEXT NOT NULL
+      )`,
+      `CREATE TABLE IF NOT EXISTS fin_debts (
+        id              TEXT PRIMARY KEY,
+        name            TEXT NOT NULL,
+        creditor        TEXT NOT NULL DEFAULT '',
+        original_amount REAL NOT NULL,
+        current_balance REAL NOT NULL,
+        interest_rate   REAL,
+        monthly_payment REAL,
+        due_day         INTEGER,
+        created_at      TEXT NOT NULL,
+        updated_at      TEXT NOT NULL
+      )`,
+      `CREATE TABLE IF NOT EXISTS fin_credit_cards (
+        id                   TEXT PRIMARY KEY,
+        name                 TEXT NOT NULL,
+        limit_amount         REAL NOT NULL,
+        balance              REAL NOT NULL DEFAULT 0,
+        cut_day              INTEGER,
+        payment_day          INTEGER,
+        min_payment          REAL,
+        no_interest_payment  REAL,
+        created_at           TEXT NOT NULL,
+        updated_at           TEXT NOT NULL
+      )`,
+      `CREATE TABLE IF NOT EXISTS fin_subscriptions (
+        id           TEXT PRIMARY KEY,
+        name         TEXT NOT NULL,
+        amount       REAL NOT NULL,
+        billing_day  INTEGER NOT NULL,
+        category_id  TEXT REFERENCES fin_categories(id),
+        active       INTEGER NOT NULL DEFAULT 1,
+        created_at   TEXT NOT NULL,
+        updated_at   TEXT NOT NULL
+      )`,
     ],
     "write"
   );

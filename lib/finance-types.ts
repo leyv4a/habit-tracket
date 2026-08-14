@@ -114,3 +114,68 @@ export interface SessionMetrics {
   expensePerKm: number | null;
   profitPerKm: number | null;
 }
+
+export interface Budget {
+  id: string;
+  categoryId: string | null; // null = presupuesto mensual general
+  amount: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SavingsGoal {
+  id: string;
+  name: string;
+  targetAmount: number;
+  currentAmount: number;
+  targetDate: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Debt {
+  id: string;
+  name: string;
+  creditor: string;
+  originalAmount: number;
+  currentBalance: number;
+  interestRate: number | null;
+  monthlyPayment: number | null;
+  dueDay: number | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreditCard {
+  id: string;
+  name: string;
+  limitAmount: number;
+  balance: number;
+  cutDay: number | null;
+  paymentDay: number | null;
+  minPayment: number | null;
+  noInterestPayment: number | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Subscription {
+  id: string;
+  name: string;
+  amount: number;
+  billingDay: number;
+  categoryId: string | null;
+  active: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface NetWorthSnapshot {
+  assets: number;
+  liabilities: number;
+  netWorth: number;
+  accountsTotal: number;
+  savingsTotal: number;
+  debtsTotal: number;
+  creditCardsTotal: number;
+}
