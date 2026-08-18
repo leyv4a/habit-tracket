@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PieChart, PiggyBank, Landmark, CreditCard, Repeat, Scale, ChevronRight } from "lucide-react";
+import { PieChart, PiggyBank, Landmark, CreditCard, Repeat, Scale, CalendarDays, BarChart3, Trophy, Bell, Tags, ChevronRight } from "lucide-react";
 import { FinanceTopbar } from "@/components/finance/finance-topbar";
 import { FinanceNav } from "@/components/finance/finance-nav";
 
@@ -10,6 +10,11 @@ const ITEMS = [
   { href: "/finanzas/tarjetas", label: "Tarjetas de crédito", desc: "Uso, corte y fecha de pago", icon: CreditCard },
   { href: "/finanzas/suscripciones", label: "Suscripciones", desc: "Gastos recurrentes", icon: Repeat },
   { href: "/finanzas/patrimonio", label: "Patrimonio neto", desc: "Activos menos deudas", icon: Scale },
+  { href: "/finanzas/calendario", label: "Calendario", desc: "Tu mes día por día", icon: CalendarDays },
+  { href: "/finanzas/estadisticas", label: "Estadísticas", desc: "Gráficas y rentabilidad de jornada", icon: BarChart3 },
+  { href: "/finanzas/logros", label: "Logros", desc: "XP, nivel y logros", icon: Trophy },
+  { href: "/finanzas/notificaciones", label: "Notificaciones", desc: "Alertas y recordatorios", icon: Bell },
+  { href: "/finanzas/categorias", label: "Categorías", desc: "Personaliza ingresos y gastos", icon: Tags },
 ];
 
 export default function MasPage() {

@@ -179,3 +179,69 @@ export interface NetWorthSnapshot {
   debtsTotal: number;
   creditCardsTotal: number;
 }
+
+export interface NetWorthPoint {
+  date: string;
+  netWorth: number;
+  assets: number;
+  liabilities: number;
+}
+
+export interface NotificationPrefs {
+  remindExpense: boolean;
+  remindFinishJornada: boolean;
+  remindDailyGoal: boolean;
+  remindBudget: boolean;
+  remindCardPayment: boolean;
+  remindSavings: boolean;
+  remindDebt: boolean;
+}
+
+export interface FinAlert {
+  id: string;
+  kind:
+    | "expense"
+    | "finish_jornada"
+    | "daily_goal"
+    | "budget"
+    | "card_payment"
+    | "savings"
+    | "debt";
+  message: string;
+  severity: "info" | "warning";
+}
+
+export interface Achievement {
+  id: string;
+  name: string;
+  description: string;
+  unlocked: boolean;
+  progressLabel?: string;
+}
+
+export interface XpSummary {
+  xp: number;
+  level: number;
+  xpIntoLevel: number;
+  xpForNextLevel: number;
+  title: string;
+}
+
+export interface MonthPoint {
+  month: string;
+  label: string;
+  value: number;
+}
+
+export interface SessionStatsSummary {
+  count: number;
+  totalIncome: number;
+  totalExpense: number;
+  totalProfit: number;
+  totalHours: number;
+  totalKm: number;
+  avgProfitPerHour: number | null;
+  avgProfitPerKm: number | null;
+  bestSession: { date: string; profit: number } | null;
+  worstSession: { date: string; profit: number } | null;
+}

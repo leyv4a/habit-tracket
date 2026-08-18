@@ -32,6 +32,7 @@ export const db: Client = globalThis.__habitoDb ?? createClient({ url, authToken
 if (process.env.NODE_ENV !== "production") globalThis.__habitoDb = db;
 
 async function runMigration() {
+  await db.execute("PRAGMA foreign_keys = ON");
   await db.batch(
     [
       `CREATE TABLE IF NOT EXISTS habits (
@@ -188,6 +189,25 @@ async function runMigration() {
         active       INTEGER NOT NULL DEFAULT 1,
         created_at   TEXT NOT NULL,
         updated_at   TEXT NOT NULL
+      )`,
+
+      // --- Finance module, part B: net worth history + notification prefs ---
+      `CREATE TABLE IF NOT EXISTS fin_networth_snapshots (
+        date         TEXT PRIMARY KEY,
+        net_worth    REAL NOT NULL,
+        assets       REAL NOT NULL,
+        liabilities  REAL NOT NULL,
+        created_at   TEXT NOT NULL
+      )`,
+      `CREATE TABLE IF NOT EXISTS fin_notification_prefs (
+        id                     INTEGER PRIMARY KEY CHECK (id = 1),
+        remind_expense         INTEGER NOT NULL DEFAULT 1,
+        remind_finish_jornada  INTEGER NOT NULL DEFAULT 1,
+        remind_daily_goal      INTEGER NOT NULL DEFAULT 1,
+        remind_budget          INTEGER NOT NULL DEFAULT 1,
+        remind_card_payment    INTEGER NOT NULL DEFAULT 1,
+        remind_savings         INTEGER NOT NULL DEFAULT 1,
+        remind_debt            INTEGER NOT NULL DEFAULT 1
       )`,
     ],
     "write"

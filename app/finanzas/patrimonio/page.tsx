@@ -1,11 +1,12 @@
 import { FinanceTopbar } from "@/components/finance/finance-topbar";
 import { FinanceNav } from "@/components/finance/finance-nav";
 import { StatCard } from "@/components/stat-card";
-import { computeNetWorth } from "@/lib/networth";
+import { computeNetWorth, recordNetWorthSnapshot } from "@/lib/networth";
 import { formatCurrency } from "@/lib/finance-format";
 
 export default async function PatrimonioPage() {
   const nw = await computeNetWorth();
+  await recordNetWorthSnapshot(nw);
 
   return (
     <>
@@ -30,7 +31,7 @@ export default async function PatrimonioPage() {
         </div>
 
         <p className="text-[11.5px] text-muted mt-5 text-center">
-          La evolución histórica del patrimonio se agrega en la siguiente fase (gráficas).
+          Ve la evolución de tu patrimonio en Estadísticas — se registra un punto cada día que visitas esta página.
         </p>
       </div>
     </>

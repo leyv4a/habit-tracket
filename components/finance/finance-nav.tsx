@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, ArrowLeftRight, Wallet, Navigation, Grid2x2, PieChart, PiggyBank, Landmark, CreditCard, Repeat, Scale } from "lucide-react";
+import { LayoutDashboard, ArrowLeftRight, Wallet, Navigation, Grid2x2, PieChart, PiggyBank, Landmark, CreditCard, Repeat, Scale, CalendarDays, BarChart3, Trophy, Bell, Tags } from "lucide-react";
 import clsx from "clsx";
 
 const NAV_PRIMARY = [
@@ -22,6 +22,11 @@ const NAV_DESKTOP = [
   { href: "/finanzas/tarjetas", label: "Tarjetas", icon: CreditCard },
   { href: "/finanzas/suscripciones", label: "Suscripciones", icon: Repeat },
   { href: "/finanzas/patrimonio", label: "Patrimonio", icon: Scale },
+  { href: "/finanzas/calendario", label: "Calendario", icon: CalendarDays },
+  { href: "/finanzas/estadisticas", label: "Estadísticas", icon: BarChart3 },
+  { href: "/finanzas/logros", label: "Logros", icon: Trophy },
+  { href: "/finanzas/notificaciones", label: "Notificaciones", icon: Bell },
+  { href: "/finanzas/categorias", label: "Categorías", icon: Tags },
 ];
 
 function isActive(pathname: string, href: string) {

@@ -49,6 +49,8 @@ export const FIN_ICON_MAP: Record<string, LucideIcon> = {
   other: MoreHorizontal,
 };
 
+export const FIN_ICON_KEYS = Object.keys(FIN_ICON_MAP) as (keyof typeof FIN_ICON_MAP)[];
+
 export interface DefaultCategory {
   name: string;
   kind: "income" | "expense";

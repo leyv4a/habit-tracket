@@ -29,7 +29,7 @@ export async function ensureFinanceSeeded() {
     const salt = crypto.randomBytes(16).toString("hex");
     const hash = hashPin(DEFAULT_PIN, salt);
     await db.execute({
-      sql: `INSERT INTO fin_settings (id, pin_hash, pin_salt, session_timeout_minutes) VALUES (1, ?, ?, 15)`,
+      sql: `INSERT INTO fin_settings (id, pin_hash, pin_salt, session_timeout_minutes) VALUES (1, ?, ?, 15) ON CONFLICT(id) DO NOTHING`,
       args: [hash, salt],
     });
   }
