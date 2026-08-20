@@ -7,13 +7,13 @@ import { getHabitsWithChecks } from "@/lib/habits";
 import { currentStreak, weekKeys } from "@/lib/stats";
 
 export const metadata: Metadata = {
-  title: "Hábito — Panel",
-  description: "Seguimiento de hábitos",
+  title: "Evoluciona — Panel",
+  description: "Mejora, mide y transforma diferentes áreas de tu vida",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Hábito",
+    title: "Evoluciona",
   },
   icons: {
     icon: "/icons/icon-192.png",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0A",
+  themeColor: "#183B32",
 };
 
 export default async function RootLayout({
