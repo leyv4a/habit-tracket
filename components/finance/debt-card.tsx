@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { Trash2, Plus } from "lucide-react";
 import { Debt } from "@/lib/finance-types";
 import { formatCurrency } from "@/lib/finance-format";
-import { debtProgress } from "@/lib/debts";
+import { debtProgress } from "@/lib/finance-calc";
 import { registerDebtPaymentAction, deleteDebtAction } from "@/app/actions/debts";
 
 export function DebtCard({ debt }: { debt: Debt }) {

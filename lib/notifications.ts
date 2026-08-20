@@ -1,11 +1,12 @@
 import { db, ensureMigrated } from "./db";
 import { NotificationPrefs, FinAlert } from "./finance-types";
 import { listBudgets, spentForBudget, budgetStatus } from "./budgets";
-import { listCreditCards, daysUntilPayment } from "./credit-cards";
-import { listSavingsGoals, savingsProjection } from "./savings";
+import { listCreditCards } from "./credit-cards";
+import { listSavingsGoals } from "./savings";
 import { listDebts } from "./debts";
 import { getActiveSession } from "./work-sessions";
 import { finCategoryName } from "./fin-categories-crud";
+import { daysUntilPayment, savingsProjection } from "./finance-calc";
 import { listRecentTransactions } from "./transactions";
 import { nowDate } from "./finance-format";
 

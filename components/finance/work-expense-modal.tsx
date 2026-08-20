@@ -4,13 +4,27 @@ import { useMemo, useState, useTransition } from "react";
 import { X } from "lucide-react";
 import clsx from "clsx";
 import { WORK_EXPENSE_CATEGORIES, FIN_ICON_MAP } from "@/lib/finance-categories";
-import { addWorkExpenseAction } from "@/app/actions/work-sessions";
+import { WorkExpenseCategory } from "@/lib/finance-types";
 
 export function WorkExpenseModal({
   sessionId,
+  onSubmit,
   onClose,
 }: {
   sessionId: string;
+  onSubmit: (
+    sessionId: string,
+    input: {
+      category: WorkExpenseCategory;
+      amount?: number;
+      paymentMethod?: string;
+      description?: string;
+      odometer?: number | null;
+      liters?: number | null;
+      pricePerLiter?: number | null;
+      gasStation?: string | null;
+    }
+  ) => Promise<unknown>;
   onClose: () => void;
 }) {
   const [category, setCategory] = useState("gasolina");
@@ -27,14 +41,36 @@ export function WorkExpenseModal({
   }, [liters, pricePerLiter]);
 
   function handleSubmit(formData: FormData) {
-    formData.set("category", category);
     setError(null);
+    const amountRaw = formData.get("amount");
+    const litersRaw = formData.get("liters");
+    const priceRaw = formData.get("pricePerLiter");
+    const odometerRaw = formData.get("odometer");
+
+    if (category !== "gasolina" && (!amountRaw || Number(amountRaw) <= 0)) {
+      setError("El monto debe ser mayor a 0.");
+      return;
+    }
+    if (category === "gasolina" && !amountRaw && !(litersRaw && priceRaw)) {
+      setError("Ingresa el total, o litros y precio por litro.");
+      return;
+    }
+
     startTransition(async () => {
       try {
-        await addWorkExpenseAction(sessionId, formData);
+        await onSubmit(sessionId, {
+          category: category as WorkExpenseCategory,
+          amount: amountRaw ? Number(amountRaw) : undefined,
+          paymentMethod: String(formData.get("paymentMethod") ?? ""),
+          description: String(formData.get("description") ?? ""),
+          odometer: odometerRaw ? Number(odometerRaw) : null,
+          liters: litersRaw ? Number(litersRaw) : null,
+          pricePerLiter: priceRaw ? Number(priceRaw) : null,
+          gasStation: category === "gasolina" ? String(formData.get("gasStation") ?? "") : null,
+        });
         onClose();
       } catch {
-        setError("Revisa los campos del formulario.");
+        setError("No se pudo guardar. Se reintentará automáticamente.");
       }
     });
   }

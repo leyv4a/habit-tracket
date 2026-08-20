@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Navigation } from "lucide-react";
 import clsx from "clsx";
-import { CalendarDay } from "@/lib/calendar";
+import type { CalendarDay } from "@/lib/calendar";
 import { formatCurrency } from "@/lib/finance-format";
 
 const MONTH_NAMES = [

@@ -1,13 +1,25 @@
 "use client";
 
 import { useTransition } from "react";
-import { startSessionAction } from "@/app/actions/work-sessions";
 
-export function StartSessionForm() {
+export function StartSessionForm({
+  onStart,
+}: {
+  onStart: (input: { vehicle?: string; odometerStart?: number | null; incomeGoal?: number | null }) => Promise<unknown>;
+}) {
   const [pending, startTransition] = useTransition();
 
   function handleSubmit(formData: FormData) {
-    startTransition(() => startSessionAction(formData));
+    const vehicle = String(formData.get("vehicle") ?? "");
+    const odometerStartRaw = formData.get("odometerStart");
+    const incomeGoalRaw = formData.get("incomeGoal");
+    startTransition(async () => {
+      await onStart({
+        vehicle,
+        odometerStart: odometerStartRaw ? Number(odometerStartRaw) : null,
+        incomeGoal: incomeGoalRaw ? Number(incomeGoalRaw) : null,
+      });
+    });
   }
 
   return (

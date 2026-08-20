@@ -66,10 +66,3 @@ export async function registerPayment(id: string, amount: number): Promise<void>
 export async function deleteDebt(id: string): Promise<void> {
   await db.execute({ sql: `DELETE FROM fin_debts WHERE id=?`, args: [id] });
 }
-
-export function debtProgress(debt: Debt): { pctPaid: number } {
-  const paid = debt.originalAmount - debt.currentBalance;
-  const pctPaid =
-    debt.originalAmount > 0 ? Math.min(100, Math.round((paid / debt.originalAmount) * 100)) : 0;
-  return { pctPaid };
-}

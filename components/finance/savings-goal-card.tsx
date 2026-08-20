@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { Trash2, Plus } from "lucide-react";
 import { SavingsGoal } from "@/lib/finance-types";
 import { formatCurrency } from "@/lib/finance-format";
-import { savingsProjection } from "@/lib/savings";
+import { savingsProjection } from "@/lib/finance-calc";
 import { contributeSavingsAction, deleteSavingsGoalAction } from "@/app/actions/savings";
 
 export function SavingsGoalCard({ goal }: { goal: SavingsGoal }) {

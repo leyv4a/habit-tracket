@@ -5,7 +5,7 @@ import { Trash2, Plus, AlertCircle } from "lucide-react";
 import clsx from "clsx";
 import { CreditCard as CreditCardType } from "@/lib/finance-types";
 import { formatCurrency } from "@/lib/finance-format";
-import { daysUntilPayment } from "@/lib/credit-cards";
+import { daysUntilPayment } from "@/lib/finance-calc";
 import { registerCardPaymentAction, deleteCreditCardAction } from "@/app/actions/credit-cards";
 
 export function CreditCardCard({ card }: { card: CreditCardType }) {

@@ -66,15 +66,3 @@ export async function registerCardPayment(id: string, amount: number): Promise<v
 export async function deleteCreditCard(id: string): Promise<void> {
   await db.execute({ sql: `DELETE FROM fin_credit_cards WHERE id=?`, args: [id] });
 }
-
-/** Days until the next payment_day (1-31), treating it as recurring
- * monthly. Null when the card has no payment day set. */
-export function daysUntilPayment(paymentDay: number | null): number | null {
-  if (!paymentDay) return null;
-  const now = new Date();
-  let next = new Date(now.getFullYear(), now.getMonth(), paymentDay);
-  if (next.getTime() < now.setHours(0, 0, 0, 0)) {
-    next = new Date(now.getFullYear(), now.getMonth() + 1, paymentDay);
-  }
-  return Math.round((next.getTime() - new Date().setHours(0, 0, 0, 0)) / 86_400_000);
-}

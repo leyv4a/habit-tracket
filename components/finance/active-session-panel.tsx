@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Plus, Flag, Fuel } from "lucide-react";
-import { WorkExpense, WorkSession } from "@/lib/finance-types";
+import { WorkExpense, WorkExpenseCategory, WorkSession } from "@/lib/finance-types";
 import { formatCurrency } from "@/lib/finance-format";
 import { WORK_EXPENSE_CATEGORIES, FIN_ICON_MAP } from "@/lib/finance-categories";
 import { WorkExpenseModal } from "./work-expense-modal";
@@ -11,9 +11,28 @@ import { FinishSessionModal } from "./finish-session-modal";
 export function ActiveSessionPanel({
   session,
   expenses,
+  onAddExpense,
+  onFinish,
 }: {
   session: WorkSession;
   expenses: WorkExpense[];
+  onAddExpense: (
+    sessionId: string,
+    input: {
+      category: WorkExpenseCategory;
+      amount?: number;
+      paymentMethod?: string;
+      description?: string;
+      odometer?: number | null;
+      liters?: number | null;
+      pricePerLiter?: number | null;
+      gasStation?: string | null;
+    }
+  ) => Promise<unknown>;
+  onFinish: (
+    sessionId: string,
+    input: { odometerEnd?: number | null; cashIncome: number; cardIncome: number; transferIncome: number; otherIncome: number }
+  ) => Promise<unknown>;
 }) {
   const [addingExpense, setAddingExpense] = useState(false);
   const [finishing, setFinishing] = useState(false);
@@ -101,10 +120,10 @@ export function ActiveSessionPanel({
       </div>
 
       {addingExpense && (
-        <WorkExpenseModal sessionId={session.id} onClose={() => setAddingExpense(false)} />
+        <WorkExpenseModal sessionId={session.id} onSubmit={onAddExpense} onClose={() => setAddingExpense(false)} />
       )}
       {finishing && (
-        <FinishSessionModal sessionId={session.id} onClose={() => setFinishing(false)} />
+        <FinishSessionModal sessionId={session.id} onSubmit={onFinish} onClose={() => setFinishing(false)} />
       )}
     </div>
   );

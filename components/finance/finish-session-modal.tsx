@@ -2,20 +2,31 @@
 
 import { useTransition } from "react";
 import { X, Flag } from "lucide-react";
-import { finishSessionAction } from "@/app/actions/work-sessions";
 
 export function FinishSessionModal({
   sessionId,
+  onSubmit,
   onClose,
 }: {
   sessionId: string;
+  onSubmit: (
+    sessionId: string,
+    input: { odometerEnd?: number | null; cashIncome: number; cardIncome: number; transferIncome: number; otherIncome: number }
+  ) => Promise<unknown>;
   onClose: () => void;
 }) {
   const [pending, startTransition] = useTransition();
 
   function handleSubmit(formData: FormData) {
+    const odometerEndRaw = formData.get("odometerEnd");
     startTransition(async () => {
-      await finishSessionAction(sessionId, formData);
+      await onSubmit(sessionId, {
+        odometerEnd: odometerEndRaw ? Number(odometerEndRaw) : null,
+        cashIncome: Number(formData.get("cashIncome") ?? 0),
+        cardIncome: Number(formData.get("cardIncome") ?? 0),
+        transferIncome: Number(formData.get("transferIncome") ?? 0),
+        otherIncome: Number(formData.get("otherIncome") ?? 0),
+      });
       onClose();
     });
   }
